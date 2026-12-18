@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Generus Database Management System</title>
+<style>
+:root{--n:#0b2a6f;--b:#2563eb;--bg:#f4f6fb;--g:#16a34a;--o:#f59e0b;--r:#dc2626;--m:#64748b;--l:#e2e8f0}
+*{box-sizing:border-box;margin:0}
+body{font:14px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#1e293b;display:flex;min-height:100vh}
+aside{width:220px;background:var(--n);color:#c7d4f5;padding:16px 10px;position:sticky;top:0;height:100vh;flex:none}
+aside h1{font-size:15px;color:#fff;padding:4px 10px 14px}
+aside a{display:block;padding:9px 12px;border-radius:8px;cursor:pointer}
+aside a.on,aside a:hover{background:#1d3f8f;color:#fff}
+main{flex:1;min-width:0}
+header{background:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--l)}
+header small{color:var(--m)}
+#pg{padding:22px 24px;max-width:1200px}
+h2{margin-bottom:12px}h3{margin-bottom:10px;font-size:15px}
+.card{background:#fff;border:1px solid var(--l);border-radius:12px;padding:16px;margin-bottom:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.st{border-radius:12px;padding:14px;display:flex;flex-direction:column}
+.st b{font-size:24px}.st small{color:var(--m)}.st span{font-size:20px}
+.s1{background:#e0ebff}.s2{background:#dcfce7}.s3{background:#ffedd5}.s4{background:#ede9fe}
+.hero{background:linear-gradient(120deg,#0b2a6f,#2c5fd8);color:#fff;border-radius:14px;padding:24px;margin-bottom:16px}
+.hero p{margin:6px 0 14px;opacity:.9}.y{background:#fbbf24;color:#1e293b;font-weight:600}
+.btn{background:var(--b);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #93c5fd}
+.gh{background:#fff;color:#1e293b;border:1px solid var(--l)}.dg{background:var(--r)}.sm{padding:3px 9px;font-size:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.bar input,.bar select{width:auto;min-width:150px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--l);white-space:nowrap}th{color:var(--m);font-size:12px}
+.bd{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.Hadir{background:#dcfce7;color:#15803d}.Izin{background:#fef3c7;color:#b45309}.Sakit{background:#dbeafe;color:#1d4ed8}.Alpa{background:#fee2e2;color:#b91c1c}.x{background:#f1f5f9;color:var(--m)}
+.ab{display:flex;gap:4px}.ab button{border:1px solid var(--l);background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit}
+.ab .on.Hadir{background:var(--g);color:#fff}.ab .on.Izin{background:var(--o);color:#fff}.ab .on.Sakit{background:var(--b);color:#fff}.ab .on.Alpa{background:var(--r);color:#fff}
+#modal{display:none;position:fixed;inset:0;background:#0008;z-index:9;align-items:center;justify-content:center;padding:12px}#modal.on{display:flex}
+.mc{background:#fff;border-radius:14px;padding:20px;width:580px;max-width:100%;max-height:92vh;overflow:auto}
+label{display:block;font-size:12px;color:var(--m);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.fg .w{grid-column:1/-1}
+.ma{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+#ts{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;flex-direction:column;gap:6px}
+.tt{background:#166534;color:#fff;padding:10px 16px;border-radius:8px}.tt.e{background:#b91c1c}
+.em{text-align:center;color:var(--m);padding:28px}
+.dn{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;flex:none}
+.dn div{width:90px;height:90px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font-weight:700;line-height:1.2}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.lg div{display:flex;gap:8px;align-items:center}.lg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.br{display:flex;align-items:center;gap:8px;margin:5px 0}.br span{width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br u{display:block;height:12px;background:var(--b);border-radius:6px;text-decoration:none}.br p{flex:1;background:#eef2f7;border-radius:6px}
+@media(max-width:800px){body{flex-direction:column}aside{width:100%;height:auto;position:static;display:flex;overflow-x:auto;padding:8px}aside h1{display:none}aside a{white-space:nowrap}.fg{grid-template-columns:1fr}#pg{padding:14px}}
+@media print{aside,header,.np{display:none!important}body{display:block;background:#fff}.card{border:0}}
+</style></head><body>
+<aside id="nv"></aside>
+<main><header><div><b id="on"></b><br><small id="ot"></small></div><div id="ad"></div></header><div id="pg"><div class="em">Memuat database…</div></div></main>
+<div id="modal"><div class="mc"><h3 id="mt"></h3><div id="mb"></div></div></div><div id="ts"></div>
+<div id="lg" style="display:none;position:fixed;inset:0;background:#f4f6fb;z-index:50;align-items:center;justify-content:center;padding:16px"><form id="lf" class="card" style="width:340px;max-width:100%"><h3>Masuk</h3><label>Email</label><input name="e" type="email" required autocomplete="username"><label>Password</label><input name="p" type="password" required autocomplete="current-password"><p id="le" style="color:#b91c1c;margin-top:8px"></p><div class="ma"><button class="btn">Masuk</button></div></form></div>
+<script>
+window.FB={};FB.ready=new Promise(r=>FB.go=r);
+const $=s=>document.querySelector(s),U=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5),
+E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+TD=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),
+FD=d=>d?new Date(d+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'-',
+AGE=t=>{if(!t)return null;const[y,m,d]=t.split('-').map(Number),n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1==m&&n.getDate()<d))a--;return a},
+JN=a=>(S.jenjang.find(j=>a>=j.min&&a<=j.max)||{nama:'Tanpa jenjang'}).nama,
+gJ=g=>JN(AGE(g.tgl)),
+BD=s=>`<span class="bd ${s}">${s}</span>`,
+EM=(t,s)=>`<div class="em"><b>${t}</b><p>${s}</p></div>`,
+tb=(h,r)=>r.length?`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`:EM('Belum ada data','Data akan muncul di sini setelah ditambahkan.'),
+F=(n,l,v,t='text',x='')=>`<div><label>${l}</label><input name="${n}" type="${t}" value="${E(v)}" ${x}></div>`,
+SL=(n,l,o,v)=>`<div><label>${l}</label><select name="${n}">${o.map(x=>`<option ${x==v?'selected':''}>${E(x)}</option>`).join('')}</select></div>`;
+let db,S={generus:[],jenjang:[],kegiatan:[],absensi:[],settings:[]};const ST=Object.keys(S);
+const open=()=>FB.ready,
+put=(st,o)=>FB.put(st,o),
+del=(st,id)=>FB.del(st,id),
+loadAll=()=>FB.load(),
+clearAll=()=>FB.clear(),
+save=async(st,o)=>{await put(st,o);const a=S[st],i=a.findIndex(x=>x.id==o.id);i<0?a.push(o):a[i]=o},
+rem=async(st,id)=>{await del(st,id);S[st]=S[st].filter(x=>x.id!=id)},
+org=()=>S.settings.find(x=>x.id=='org')||{id:'org',nama:'Generus Management',tag:'Bersama Bertumbuh dalam Iman',admin:'Admin'},
+nid=()=>'GEN-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
+function T(m,t){const d=document.createElement('div');d.className='tt '+(t||'');d.textContent=m;$('#ts').append(d);setTimeout(()=>d.remove(),2800)}
+function M(t,b,ok,txt='Simpan'){$('#mt').textContent=t;$('#mb').innerHTML=`<form id="mf">${b}<div class="ma"><button type="button" class="btn gh" onclick="CM()">Tutup</button>${ok?`<button class="btn">${txt}</button>`:''}</div></form>`;$('#modal').classList.add('on');$('#mf').onsubmit=async e=>{e.preventDefault();if(!ok)return CM();try{if(await ok(new FormData(e.target))!==false)CM()}catch(x){T(x.message||'Terjadi kesalahan','e')}}}
+const CM=()=>$('#modal').classList.remove('on'),CF=(m,fn)=>M('Konfirmasi',`<p>${m}</p>`,fn,'Ya, lanjutkan');
+// ---- stats
+function stats(f={}){const kg=S.kegiatan.filter(k=>(!f.from||k.tgl>=f.from)&&(!f.to||k.tgl<=f.to)),ids=new Set(kg.map(k=>k.id)),gm=Object.fromEntries(S.generus.map(g=>[g.id,g])),rec=S.absensi.filter(a=>ids.has(a.kid)&&(!f.j||(gm[a.gid]&&gJ(gm[a.gid])==f.j))),c=x=>rec.filter(a=>a.s==x).length,t=rec.length,h=c('Hadir');return{kg,rec,h,i:c('Izin'),s:c('Sakit'),a:c('Alpa'),t,p:t?Math.round(h/t*100):0}}
+const cnt=r=>{const c=x=>r.filter(a=>a.s==x).length,h=c('Hadir');return{h,i:c('Izin'),s:c('Sakit'),a:c('Alpa'),t:r.length,p:r.length?Math.round(h/r.length*100):0}};
+const perP=f=>{const{rec}=stats(f);return S.generus.filter(g=>!f.j||gJ(g)==f.j).map(g=>({g,...cnt(rec.filter(a=>a.gid==g.id))}))};
+function monthly(){const L=[],H=[],N=[],n=new Date();for(let i=5;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth()-i,1),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),ids=new Set(S.kegiatan.filter(x=>x.tgl.startsWith(k)).map(x=>x.id)),c=cnt(S.absensi.filter(a=>ids.has(a.kid)));L.push(d.toLocaleDateString('id-ID',{month:'short'}));H.push(c.p);N.push(c.t?100-c.p:0)}return[L,H,N]}
+// ---- charts
+const COL=['#2563eb','#16a34a','#f59e0b','#8b5cf6','#ec4899','#14b8a6','#64748b'];
+function line(lb,ss){const W=600,H=200,P=34,x=i=>P+i*(W-P-10)/Math.max(lb.length-1,1),y=v=>H-24-v*(H-44)/100;let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%">`;[0,25,50,75,100].forEach(v=>s+=`<line x1="${P}" x2="${W-10}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e8f0"/><text x="2" y="${y(v)+4}" font-size="10" fill="#64748b">${v}%</text>`);lb.forEach((l,i)=>s+=`<text x="${x(i)}" y="${H-6}" font-size="10" text-anchor="middle" fill="#64748b">${l}</text>`);ss.forEach(z=>{s+=`<polyline fill="none" stroke="${z.c}" stroke-width="2.5" points="${z.v.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;z.v.forEach((v,i)=>s+=`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${z.c}"/>`)});return s+'</svg>'}
+function donut(it,mid){const T=it.reduce((a,b)=>a+b.v,0);let a=0;const g=T?it.map((x,i)=>{const s=a;a+=x.v/T*100;return`${x.c||COL[i%7]} ${s}% ${a}%`}).join(','):'#e2e8f0 0 100%';return`<div class="dn" style="background:conic-gradient(${g})"><div>${mid}</div></div>`}
+const legend=it=>`<div class="lg">${it.map((x,i)=>`<div><i style="background:${x.c||COL[i%7]}"></i>${E(x.l)}: <b>${x.v}</b></div>`).join('')}</div>`,
+bars=r=>r.length?r.map(x=>`<div class="br"><span>${E(x[0])}</span><p><u style="width:${x[1]}%"></u></p><b>${x[1]}%</b></div>`).join(''):EM('Belum ada data','Isi absensi kegiatan terlebih dahulu.');
+// ---- pages
+let cur='dash',G,A={k:'',d:{},j:'',q:'',s:''},R={from:'',to:'',j:''};
+const PG=[['dash','🏠 Dashboard'],['gen','👥 Database Generus'],['jen','🧩 Jenjang Usia'],['keg','📅 Kegiatan'],['abs','✅ Absensi'],['rek','📊 Rekap Kehadiran'],['lap','🖨️ Laporan'],['set','⚙️ Pengaturan & Backup']];
+function go(p){cur=p;$('#nv').innerHTML=`<h1>${E(org().nama)}</h1>`+PG.map(x=>`<a class="${x[0]==p?'on':''}" onclick="go('${x[0]}')">${x[1]}</a>`).join('');$('#on').textContent=org().nama;$('#ot').textContent=org().tag;$('#ad').innerHTML=`<b>${E(org().admin)}</b> <button class="btn gh sm" onclick="FB.out()">Keluar</button>`;$('#pg').innerHTML=P[p]();(P[p+'_i']||(()=>{}))();scrollTo(0,0)}
+const P={
+dash(){const s=stats(),[L,H,N]=monthly(),it=S.jenjang.map(j=>({l:j.nama,v:S.generus.filter(g=>gJ(g)==j.nama).length})),sa=[{l:'Hadir',v:s.h,c:'#16a34a'},{l:'Izin',v:s.i,c:'#f59e0b'},{l:'Sakit',v:s.s,c:'#2563eb'},{l:'Alpa',v:s.a,c:'#dc2626'}],last=[...S.kegiatan].sort((a,b)=>b.tgl.localeCompare(a.tgl)).slice(0,4);
+return`<div class="hero"><h2>Selamat datang di ${E(org().nama)}!</h2><p>Kelola data Generus muda-mudi dengan mudah, untuk pelayanan yang lebih baik.</p><button class="btn y" onclick="go('gen')">Mulai mengelola</button></div>
+<div class="grid">${[['👥',S.generus.length,'Total Generus','s1'],['✅',s.p+'%','Rata-rata kehadiran','s2'],['📅',S.kegiatan.length,`Total kegiatan (${S.kegiatan.filter(k=>k.st=='Selesai').length} selesai)`,'s3'],['🧩',S.jenjang.length,'Jenjang usia','s4'],['🟢',s.h,'Jumlah kehadiran','s2'],['🔴',s.i+s.s+s.a,'Jumlah ketidakhadiran','s3']].map(x=>`<div class="st ${x[3]}"><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>
+<div class="card"><h3>Statistik kehadiran 6 bulan terakhir</h3>${line(L,[{c:'#2563eb',v:H},{c:'#f59e0b',v:N}])}<small style="color:#2563eb">● Kehadiran</small> <small style="color:#f59e0b">● Ketidakhadiran</small></div>
+<div class="grid g2"><div class="card"><h3>Distribusi Generus per jenjang usia</h3><div class="row">${donut(it,S.generus.length+'<br><small>Total</small>')}${legend(it)}</div></div>
+<div class="card"><h3>Status absensi</h3><div class="row">${donut(sa,s.p+'%')}${legend(sa)}</div></div></div>
+<div class="card"><h3>Kegiatan terbaru</h3>${tb(['Kegiatan','Tanggal','Lokasi','Status'],last.map(k=>[E(k.nama),FD(k.tgl)+' '+E(k.waktu||''),E(k.lokasi||'-'),BD(KS[k.st]||'x').replace(/>.*</,'>'+E(k.st)+'<')]))}</div>
+<div class="bar"><button class="btn" onclick="go('gen');fG()">+ Tambah Generus</button><button class="btn" onclick="go('keg')">Daftar kegiatan</button><button class="btn" onclick="go('abs')">Absensi</button></div>`},
+// Generus
+gen(){G={q:'',j:'',jk:'',st:'',o:'nama'};return`<h2>Database Generus</h2><div class="bar"><input placeholder="Cari nama…" oninput="G.q=this.value;dG()"><select onchange="G.j=this.value;dG()"><option value="">Semua jenjang</option>${S.jenjang.map(j=>`<option>${E(j.nama)}</option>`).join('')}<option>Tanpa jenjang</option></select><select onchange="G.jk=this.value;dG()"><option value="">Semua jenis kelamin</option><option>Laki-laki</option><option>Perempuan</option></select><select onchange="G.st=this.value;dG()"><option value="">Semua status</option><option>Aktif</option><option>Tidak Aktif</option></select><select onchange="G.o=this.value;dG()"><option value="nama">Nama A-Z</option><option value="nama2">Nama Z-A</option><option value="usia">Usia termuda</option><option value="usia2">Usia tertua</option><option value="gabung">Bergabung terbaru</option></select><button class="btn" onclick="fG()">+ Tambah Generus</button></div><div class="card" id="gt"></div>`},gen_i(){dG()},
+jen(){return`<h2>Jenjang Usia</h2><div class="bar"><button class="btn" onclick="fJ()">+ Tambah jenjang</button></div><div class="card">${tb(['Nama','Usia min','Usia maks','Jumlah Generus','Aksi'],[...S.jenjang].sort((a,b)=>a.min-b.min).map(j=>[E(j.nama),j.min,j.max,S.generus.filter(g=>gJ(g)==j.nama).length,`<button class="btn gh sm" onclick="fJ('${j.id}')">Edit</button> <button class="btn dg sm" onclick="dJ('${j.id}')">Hapus</button>`]))}</div><p style="color:var(--m)">Jenjang dihitung otomatis dari tanggal lahir setiap kali halaman dibuka, jadi berubah sendiri saat usia bertambah.</p>`},
+keg(){G={q:''};return`<h2>Kegiatan</h2><div class="bar"><input placeholder="Cari kegiatan…" oninput="G.q=this.value;dK()"><button class="btn" onclick="fK()">+ Tambah kegiatan</button></div><div class="card" id="kt"></div>`},keg_i(){dK()},
+abs(){A={...A,j:'',q:'',s:'',d:{}};S.absensi.filter(a=>a.kid==A.k).forEach(a=>A.d[a.gid]=a.s);
+return`<h2>Absensi</h2><div class="bar"><select id="ak" style="min-width:240px" onchange="A.k=this.value;A.d={};S.absensi.filter(a=>a.kid==A.k).forEach(a=>A.d[a.gid]=a.s);dA()"><option value="">— Pilih kegiatan —</option>${[...S.kegiatan].sort((a,b)=>b.tgl.localeCompare(a.tgl)).map(k=>`<option value="${k.id}" ${k.id==A.k?'selected':''}>${E(k.nama)} (${FD(k.tgl)})</option>`).join('')}</select><select onchange="A.j=this.value;dA()"><option value="">Semua jenjang</option>${S.jenjang.map(j=>`<option>${E(j.nama)}</option>`).join('')}</select><input placeholder="Cari nama…" oninput="A.q=this.value;dA()"><select onchange="A.s=this.value;dA()"><option value="">Semua status</option><option>Hadir</option><option>Izin</option><option>Sakit</option><option>Alpa</option><option value="-">Belum diisi</option></select></div><div class="bar"><button class="btn gh" onclick="allH()">Tandai hadir semua (yang tampil)</button><button class="btn" onclick="svA()">Simpan absensi</button></div><div id="as" class="bar"></div><div class="card" id="al"></div>`},abs_i(){dA()},
+rek(){return`<h2>Rekap Kehadiran</h2>${fb('dR')}<div id="rk"></div>`},rek_i(){dR()},
+lap(){return`<div class="np"><h2>Laporan</h2>${fb('dL')}<div class="bar"><button class="btn" onclick="print()">Cetak laporan</button><button class="btn gh" onclick="exR()">Ekspor CSV</button></div></div><div id="lp"></div>`},lap_i(){dL()},
+set(){const o=org();return`<h2>Pengaturan & Backup</h2><div class="card"><h3>Identitas organisasi</h3><form onsubmit="svO(event)"><div class="fg">${F('nama','Nama organisasi',o.nama)}${F('tag','Tagline',o.tag)}${F('admin','Nama admin',o.admin)}</div><div class="ma"><button class="btn">Simpan identitas</button></div></form></div>
+<div class="card"><h3>Backup & restore</h3><div class="bar"><button class="btn" onclick="bk()">Backup ke JSON</button><label class="btn gh" style="margin:0;color:#1e293b">Restore dari JSON<input type="file" accept=".json" hidden onchange="rs(this)"></label></div></div>
+<div class="card"><h3>Data Generus (CSV)</h3><div class="bar"><button class="btn" onclick="exG()">Ekspor CSV</button><label class="btn gh" style="margin:0;color:#1e293b">Impor CSV<input type="file" accept=".csv" hidden onchange="imG(this)"></label></div><small style="color:var(--m)">Kolom impor: Nama, JenisKelamin, TempatLahir, TanggalLahir (YYYY-MM-DD atau DD/MM/YYYY), Alamat, WhatsApp, OrangTua, Status, TanggalBergabung, Catatan. Data ganda (nama + tanggal lahir sama) dilewati.</small></div>
+<div class="card"><h3>Data</h3><div class="bar"><button class="btn gh" onclick="CF('Tambahkan 12 Generus dan 3 kegiatan contoh?',smp)">Muat data contoh</button><button class="btn dg" onclick="CF('Seluruh data akan dihapus permanen. Buat backup dulu. Lanjutkan?',rst)">Reset database</button></div></div>`}};
+const KS={Selesai:'Hadir',Berlangsung:'Sakit',Direncanakan:'Izin',Dibatalkan:'Alpa'};
+// ---- Generus
+function dG(){const q=G.q.toLowerCase(),r=S.generus.filter(g=>(!q||g.nama.toLowerCase().includes(q))&&(!G.j||gJ(g)==G.j)&&(!G.jk||g.jk==G.jk)&&(!G.st||g.status==G.st)),k={nama:(a,b)=>a.nama.localeCompare(b.nama),nama2:(a,b)=>b.nama.localeCompare(a.nama),usia:(a,b)=>AGE(a.tgl)-AGE(b.tgl),usia2:(a,b)=>AGE(b.tgl)-AGE(a.tgl),gabung:(a,b)=>(b.gabung||'').localeCompare(a.gabung||'')};r.sort(k[G.o]);
+$('#gt').innerHTML=(S.generus.length?`<p style="color:var(--m);margin-bottom:8px">${r.length} dari ${S.generus.length} Generus</p>`:'')+(S.generus.length?tb(['ID','Nama','JK','Usia','Jenjang','Status','WhatsApp','Aksi'],r.map(g=>[g.id,`<b>${E(g.nama)}</b>`,g.jk[0],AGE(g.tgl),E(gJ(g)),BD(g.status=='Aktif'?'Hadir':'x').replace(/>.*</,'>'+g.status+'<'),E(g.wa||'-'),`<button class="btn gh sm" onclick="vG('${g.id}')">Detail</button> <button class="btn gh sm" onclick="fG('${g.id}')">Edit</button> <button class="btn dg sm" onclick="xG('${g.id}')">Hapus</button>`])):EM('Belum ada data Generus','Klik "Tambah Generus", impor CSV, atau muat data contoh di Pengaturan.'))}
+function fG(id){const g=S.generus.find(x=>x.id==id)||{status:'Aktif',gabung:TD(),jk:'Laki-laki'};M(id?'Edit Generus':'Tambah Generus',`<div class="fg"><div class="w">${F('nama','Nama lengkap *',g.nama,'text','required')}</div>${SL('jk','Jenis kelamin',['Laki-laki','Perempuan'],g.jk)}${F('tmp','Tempat lahir',g.tmp)}${F('tgl','Tanggal lahir *',g.tgl,'date','required')}${F('wa','Nomor WhatsApp',g.wa,'tel')}<div class="w">${F('alamat','Alamat',g.alamat)}</div>${F('ortu','Nama orang tua',g.ortu)}${SL('status','Status keaktifan',['Aktif','Tidak Aktif'],g.status)}${F('gabung','Tanggal bergabung',g.gabung,'date')}<div class="w"><label>Catatan</label><textarea name="cat" rows="2">${E(g.cat)}</textarea></div></div>`,async f=>{const o={...g,id:g.id||nid()};['nama','jk','tmp','tgl','wa','alamat','ortu','status','gabung','cat'].forEach(k=>o[k]=String(f.get(k)||'').trim());if(!o.nama)throw Error('Nama wajib diisi');if(!o.tgl||o.tgl>TD())throw Error('Tanggal lahir tidak valid');if(o.wa&&!/^[0-9+\-\s]{8,16}$/.test(o.wa))throw Error('Nomor WhatsApp tidak valid');if(S.generus.some(x=>x.id!=o.id&&x.nama.toLowerCase()==o.nama.toLowerCase()&&x.tgl==o.tgl))throw Error('Data ganda: nama dan tanggal lahir sudah ada');
+await save('generus',o);S.absensi.filter(a=>a.gid==o.id&&a.nama!=o.nama).forEach(a=>save('absensi',{...a,nama:o.nama}));T(id?'Data diperbarui':'Data Generus ditambahkan');dG()})}
+function vG(id){const g=S.generus.find(x=>x.id==id),r=S.absensi.filter(a=>a.gid==id),c=cnt(r),h=r.map(a=>[S.kegiatan.find(k=>k.id==a.kid)]).map((k,i)=>[E(k[0]?.nama||'(kegiatan dihapus)'),FD(k[0]?.tgl),BD(r[i].s)]);M(g.nama,`<p>${g.id} · ${g.jk} · ${E(g.tmp)}, ${FD(g.tgl)} · ${AGE(g.tgl)} th · <b>${E(gJ(g))}</b></p><p>Alamat: ${E(g.alamat||'-')}<br>WhatsApp: ${E(g.wa||'-')}<br>Orang tua: ${E(g.ortu||'-')}<br>Status: ${g.status} · Bergabung ${FD(g.gabung)}<br>Catatan: ${E(g.cat||'-')}</p><h3 style="margin-top:12px">Riwayat absensi (${c.p}% hadir)</h3>${tb(['Kegiatan','Tanggal','Status'],h)}`,null)}
+const xG=id=>CF('Hapus Generus ini? Riwayat absensinya tetap tersimpan.',async()=>{await rem('generus',id);T('Data dihapus');dG()});
+// ---- Jenjang
+function fJ(id){const j=S.jenjang.find(x=>x.id==id)||{};M(id?'Edit jenjang':'Tambah jenjang',`<div class="fg"><div class="w">${F('nama','Nama jenjang *',j.nama,'text','required')}</div>${F('min','Usia minimum',j.min??'','number','required min=0')}${F('max','Usia maksimum',j.max??'','number','required min=0')}</div>`,async f=>{const o={id:j.id||U(),nama:f.get('nama').trim(),min:+f.get('min'),max:+f.get('max')};if(!o.nama||o.min>o.max)throw Error('Nama wajib diisi dan usia minimum tidak boleh melebihi maksimum');const x=S.jenjang.find(z=>z.id!=o.id&&o.min<=z.max&&z.min<=o.max);if(x)throw Error('Rentang usia bertumpuk dengan jenjang '+x.nama);if(S.jenjang.some(z=>z.id!=o.id&&z.nama.toLowerCase()==o.nama.toLowerCase()))throw Error('Nama jenjang sudah ada');await save('jenjang',o);T('Jenjang disimpan');go('jen')})}
+const dJ=id=>CF('Hapus jenjang ini? Generus pada rentang usia ini akan menjadi "Tanpa jenjang".',async()=>{await rem('jenjang',id);T('Jenjang dihapus');go('jen')});
+// ---- Kegiatan
+function dK(){const q=(G.q||'').toLowerCase();$('#kt').innerHTML=tb(['Kegiatan','Kategori','Tanggal','Lokasi','PJ','Status','Aksi'],[...S.kegiatan].filter(k=>k.nama.toLowerCase().includes(q)).sort((a,b)=>b.tgl.localeCompare(a.tgl)).map(k=>[`<b>${E(k.nama)}</b>`,E(k.kat||'-'),FD(k.tgl)+' '+E(k.waktu||''),E(k.lokasi||'-'),E(k.pic||'-'),BD(KS[k.st]||'x').replace(/>.*</,'>'+E(k.st)+'<'),`<button class="btn gh sm" onclick="vK('${k.id}')">Detail</button> <button class="btn sm" onclick="A.k='${k.id}';go('abs')">Absensi</button> <button class="btn gh sm" onclick="fK('${k.id}')">Edit</button> <button class="btn dg sm" onclick="xK('${k.id}')">Hapus</button>`]))}
+function fK(id){const k=S.kegiatan.find(x=>x.id==id)||{st:'Direncanakan',tgl:TD()};M(id?'Edit kegiatan':'Tambah kegiatan',`<div class="fg"><div class="w">${F('nama','Nama kegiatan *',k.nama,'text','required')}</div>${F('kat','Kategori',k.kat)}${F('tgl','Tanggal *',k.tgl,'date','required')}${F('waktu','Waktu',k.waktu,'time')}${F('lokasi','Lokasi',k.lokasi)}${F('pic','Penanggung jawab',k.pic)}${F('target','Target peserta',k.target)}${SL('st','Status',['Direncanakan','Berlangsung','Selesai','Dibatalkan'],k.st)}<div class="w"><label>Deskripsi</label><textarea name="desk" rows="3">${E(k.desk)}</textarea></div></div>`,async f=>{const o={...k,id:k.id||U()};['nama','kat','tgl','waktu','lokasi','pic','target','st','desk'].forEach(n=>o[n]=String(f.get(n)||'').trim());if(!o.nama||!o.tgl)throw Error('Nama dan tanggal kegiatan wajib diisi');await save('kegiatan',o);T(id?'Kegiatan diperbarui':'Kegiatan ditambahkan');dK()})}
+function vK(id){const k=S.kegiatan.find(x=>x.id==id),c=cnt(S.absensi.filter(a=>a.kid==id));M(k.nama,`<p>${FD(k.tgl)} ${E(k.waktu)} · ${E(k.lokasi||'-')}<br>Kategori: ${E(k.kat||'-')} · PJ: ${E(k.pic||'-')}<br>Target: ${E(k.target||'-')} · Status: ${E(k.st)}</p><p>${E(k.desk||'')}</p><h3 style="margin-top:10px">Rekap absensi</h3><p>${BD('Hadir')} ${c.h} ${BD('Izin')} ${c.i} ${BD('Sakit')} ${c.s} ${BD('Alpa')} ${c.a} · ${c.p}% hadir</p>`,null)}
+const xK=id=>CF('Hapus kegiatan ini beserta catatan absensinya?',async()=>{for(const a of S.absensi.filter(a=>a.kid==id))await rem('absensi',a.id);await rem('kegiatan',id);T('Kegiatan dihapus');dK()});
+// ---- Absensi
+function dA(){if(!A.k){$('#as').innerHTML='';$('#al').innerHTML=EM('Pilih kegiatan','Pilih kegiatan di atas untuk mulai mengisi absensi.');return}
+const q=A.q.toLowerCase(),r=S.generus.filter(g=>(g.status=='Aktif'||A.d[g.id])&&(!A.j||gJ(g)==A.j)&&(!q||g.nama.toLowerCase().includes(q))&&(!A.s||(A.s=='-'?!A.d[g.id]:A.d[g.id]==A.s))).sort((a,b)=>a.nama.localeCompare(b.nama)),v=Object.values(A.d),c=x=>v.filter(s=>s==x).length;
+$('#as').innerHTML=`${BD('Hadir')} ${c('Hadir')} ${BD('Izin')} ${c('Izin')} ${BD('Sakit')} ${c('Sakit')} ${BD('Alpa')} ${c('Alpa')} <span class="bd x">Belum diisi ${S.generus.filter(g=>g.status=='Aktif'&&!A.d[g.id]).length}</span>`;
+$('#al').innerHTML=r.length?tb(['Nama','Jenjang','Status'],r.map(g=>[E(g.nama),E(gJ(g)),`<div class="ab">${['Hadir','Izin','Sakit','Alpa'].map(s=>`<button class="${s} ${A.d[g.id]==s?'on':''}" onclick="A.d['${g.id}']='${s}';dA()">${s}</button>`).join('')}</div>`])):EM('Tidak ada Generus','Ubah filter atau tambahkan Generus aktif.')}
+function allH(){if(!A.k)return T('Pilih kegiatan dahulu','e');const q=A.q.toLowerCase();S.generus.filter(g=>g.status=='Aktif'&&(!A.j||gJ(g)==A.j)&&(!q||g.nama.toLowerCase().includes(q))&&(!A.s||(A.s=='-'?!A.d[g.id]:A.d[g.id]==A.s))).forEach(g=>A.d[g.id]='Hadir');dA()}
+async function svA(){if(!A.k)return T('Pilih kegiatan dahulu','e');const e=Object.entries(A.d);if(!e.length)return T('Belum ada absensi yang diisi','e');try{for(const[gid,s]of e){const g=S.generus.find(x=>x.id==gid),id=A.k+'|'+gid,o=S.absensi.find(a=>a.id==id)||{};await save('absensi',{id,kid:A.k,gid,nama:g?g.nama:o.nama,s})}T('Absensi tersimpan ('+e.length+' Generus)')}catch(x){T('Gagal menyimpan: '+x.message,'e')}}
+// ---- Rekap & laporan
+const fb=fn=>`<div class="bar np"><label style="margin:0">Dari</label><input type="date" value="${R.from}" onchange="R.from=this.value;${fn}()"><label style="margin:0">Sampai</label><input type="date" value="${R.to}" onchange="R.to=this.value;${fn}()"><select onchange="R.j=this.value;${fn}()"><option value="">Semua jenjang</option>${S.jenjang.map(j=>`<option ${R.j==j.nama?'selected':''}>${E(j.nama)}</option>`).join('')}</select></div>`,
+sum=s=>`<div class="grid">${[['Kegiatan',s.kg.length],['Hadir',s.h],['Izin',s.i],['Sakit',s.s],['Alpa',s.a],['% Hadir',s.p+'%']].map(x=>`<div class="st s1"><b>${x[1]}</b><small>${x[0]}</small></div>`).join('')}</div>`,
+kr=s=>s.kg.map(k=>({k,...cnt(s.rec.filter(a=>a.kid==k.id))})).sort((a,b)=>b.k.tgl.localeCompare(a.k.tgl)),
+pr=p=>p.map(x=>[E(x.g.nama),E(gJ(x.g)),x.h,x.i,x.s,x.a,x.t,x.p+'%']),PH=['Nama','Jenjang','Hadir','Izin','Sakit','Alpa','Total','% Hadir'];
+function dR(){const s=stats(R),k=kr(s);$('#rk').innerHTML=`${sum(s)}<div class="card"><h3>Persentase kehadiran per kegiatan</h3>${bars(k.filter(x=>x.t).map(x=>[x.k.nama,x.p]))}</div><div class="card"><h3>Per kegiatan</h3>${tb(['Kegiatan','Tanggal','Hadir','Izin','Sakit','Alpa','% Hadir'],k.map(x=>[E(x.k.nama),FD(x.k.tgl),x.h,x.i,x.s,x.a,x.p+'%']))}</div><div class="card"><h3>Per individu</h3>${tb(PH,pr(perP(R).sort((a,b)=>b.p-a.p)))}</div>`}
+function dL(){const s=stats(R),p=perP(R).filter(x=>x.t),top=[...p].sort((a,b)=>b.p-a.p||b.h-a.h).slice(0,5),low=p.filter(x=>x.i+x.s+x.a>0).sort((a,b)=>b.i+b.s+b.a-(a.i+a.s+a.a)).slice(0,5),it=S.jenjang.map(j=>[E(j.nama),...(c=>[c.h,c.i,c.s,c.a,c.p+'%'])(cnt(stats({...R,j:j.nama}).rec))]);
+$('#lp').innerHTML=`<div class="card"><h2>Laporan Kehadiran Generus</h2><p>${E(org().nama)} · Periode ${R.from?FD(R.from):'awal'} s/d ${R.to?FD(R.to):'sekarang'}${R.j?' · '+E(R.j):''}<br><small>Dicetak ${FD(TD())} oleh ${E(org().admin)}</small></p></div>${sum(s)}<div class="card"><h3>Per jenjang usia</h3>${tb(['Jenjang','Hadir','Izin','Sakit','Alpa','% Hadir'],it)}</div><div class="card"><h3>Kehadiran tertinggi</h3>${tb(PH,pr(top))}</div><div class="card"><h3>Sering tidak hadir</h3>${tb(PH,pr(low))}</div>`}
+// ---- file ops
+const csvE=v=>{v=String(v??'');return/[",;\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},toCSV=r=>r.map(x=>x.map(csvE).join(',')).join('\r\n');
+function dl(n,t,m){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([m=='text/csv'?'\uFEFF'+t:t],{type:m}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
+function parseCSV(t){t=t.replace(/^\uFEFF/,'');const l=t.split('\n')[0],d=(l.match(/;/g)||[]).length>(l.match(/,/g)||[]).length?';':',',Rw=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const h=t[i];if(q){if(h=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=h}else if(h=='"')q=true;else if(h==d){r.push(c);c=''}else if(h=='\n'||h=='\r'){if(h=='\r'&&t[i+1]=='\n')i++;r.push(c);c='';Rw.push(r);r=[]}else c+=h}if(c||r.length){r.push(c);Rw.push(r)}return Rw.filter(x=>x.some(y=>y.trim()))}
+const exR=()=>dl('rekap-kehadiran.csv',toCSV([PH,...perP(R).map(x=>[x.g.nama,gJ(x.g),x.h,x.i,x.s,x.a,x.t,x.p+'%'])]),'text/csv'),
+exG=()=>dl('data-generus.csv',toCSV([['ID','Nama','JenisKelamin','TempatLahir','TanggalLahir','Usia','Jenjang','Alamat','WhatsApp','OrangTua','Status','TanggalBergabung','Catatan'],...S.generus.map(g=>[g.id,g.nama,g.jk,g.tmp,g.tgl,AGE(g.tgl),gJ(g),g.alamat,g.wa,g.ortu,g.status,g.gabung,g.cat])]),'text/csv'),
+bk=()=>{dl(`backup-generus-${TD()}.json`,JSON.stringify({app:'generus',v:1,date:new Date().toISOString(),data:S}),'application/json');T('Backup diunduh')};
+async function imG(inp){const f=inp.files[0];inp.value='';if(!f)return;try{const R_=parseCSV(await f.text()),h=R_[0].map(x=>x.toLowerCase().replace(/[^a-z]/g,'')),ix=(...n)=>h.findIndex(x=>n.includes(x));if(ix('nama')<0||ix('tanggallahir')<0)throw Error('Kolom Nama dan TanggalLahir wajib ada');let ok=0,sk=0;const dt=s=>{s=(s||'').trim();const m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:s};
+for(const r of R_.slice(1)){const v=(...n)=>(r[ix(...n)]||'').trim(),o={id:nid(),nama:v('nama'),jk:/^p/i.test(v('jeniskelamin','jk'))?'Perempuan':'Laki-laki',tmp:v('tempatlahir'),tgl:dt(v('tanggallahir')),alamat:v('alamat'),wa:v('whatsapp','wa'),ortu:v('orangtua'),status:/tidak/i.test(v('status'))?'Tidak Aktif':'Aktif',gabung:dt(v('tanggalbergabung'))||TD(),cat:v('catatan')};if(!o.nama||!/^\d{4}-\d{2}-\d{2}$/.test(o.tgl)||S.generus.some(x=>x.nama.toLowerCase()==o.nama.toLowerCase()&&x.tgl==o.tgl)){sk++;continue}await save('generus',o);ok++}T(`Impor selesai: ${ok} ditambahkan, ${sk} dilewati`)}catch(e){T('Impor gagal: '+e.message,'e')}}
+async function rs(inp){const f=inp.files[0];inp.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!='generus'||!j.data)throw 0;ST.forEach(s=>{if(!Array.isArray(j.data[s]))throw 0});CF('Restore akan menimpa seluruh data saat ini. Lanjutkan?',async()=>{await clearAll();for(const s of ST)for(const o of j.data[s])await put(s,o);await loadAll();T('Database dipulihkan');go('set')})}catch(e){T('File backup tidak valid','e')}}
+async function svO(e){e.preventDefault();const f=new FormData(e.target);await save('settings',{...org(),nama:f.get('nama').trim()||'Generus Management',tag:f.get('tag').trim(),admin:f.get('admin').trim()||'Admin'});T('Identitas disimpan');go('set')}
+async function seed(){await save('settings',{...org(),seeded:1});for(const[n,a,b]of[['Pra-remaja',0,5],['Anak-anak',6,12],['Remaja',13,17],['Pemuda',18,25],['Dewasa Muda',26,35]])await save('jenjang',{id:'jn'+a,nama:n,min:a,max:b})}
+async function rst(){await clearAll();await loadAll();await seed();T('Database direset');go('dash')}
+async function smp(){const N=['Andi Pratama','Budi Santoso','Citra Dewi','Dewi Lestari','Eko Wijaya','Fajar Nugroho','Gita Permata','Hana Putri','Imam Hidayat','Joko Susilo','Kiki Amelia','Lina Marlina'],Y=[7,9,11,14,15,16,17,19,21,23,28,33],y=new Date().getFullYear(),ng=[];
+for(let i=0;i<12;i++){const g={id:nid(),nama:N[i],jk:i%2?'Perempuan':'Laki-laki',tmp:'Bandung',tgl:`${y-Y[i]}-06-15`,alamat:'Jl. Contoh No. '+(i+1),wa:'0812345678'+String(i).padStart(2,'0'),ortu:'Orang tua '+N[i].split(' ')[1],status:'Aktif',gabung:TD(),cat:''};if(S.generus.some(x=>x.nama==g.nama&&x.tgl==g.tgl))continue;await save('generus',g);ng.push(g)}
+for(const[n,c,d]of[['Pengajian Rutin','Rutin',-60],['Latihan Seni','Latihan',-30],['Retret Generus','Retret',-5]]){const id=U();await save('kegiatan',{id,nama:n,kat:c,tgl:new Date(Date.now()+d*864e5).toISOString().slice(0,10),waktu:'08:00',lokasi:'Aula',desk:'',pic:'Koordinator',target:'Semua Generus',st:'Selesai'});for(const g of ng){const r=Math.random();await save('absensi',{id:id+'|'+g.id,kid:id,gid:g.id,nama:g.nama,s:r<.78?'Hadir':r<.88?'Izin':r<.94?'Sakit':'Alpa'})}}T('Data contoh ditambahkan');go('dash')}
+FB.refresh=()=>{if($('#modal').classList.contains('on'))return;const f={gen:dG,keg:dK,abs:dA,rek:dR,lap:dL}[cur];if(f)f();else if(P[cur]){$('#pg').innerHTML=P[cur]();(P[cur+'_i']||(()=>{}))()}};
+(async()=>{try{await open();await loadAll();if(!S.settings.find(x=>x.id=='org'))await seed();go('dash')}catch(e){document.body.innerHTML='<p style="padding:20px">Gagal memuat database: '+E(e.message)+'<br><br>Jika menyebut izin, akun ini belum diberi peran oleh admin.<br><br><button class="btn" onclick="FB.out()">Keluar</button></p>'}})();
+</script>
+<script type="module">
+import {firebaseConfig} from './firebase-config.js';
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,getDocs,onSnapshot,deleteField} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+const app=initializeApp(firebaseConfig),
+fs=initializeFirestore(app,{ignoreUndefinedProperties:true,localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})}),
+au=getAuth(app),C=['generus','jenjang','kegiatan','absensi','settings'],q=s=>document.querySelector(s),lis={};let started=false;
+// Absensi disimpan 1 dokumen per kegiatan (hemat kuota baca); di memori tetap dipecah per generus.
+FB.load=()=>Promise.all(C.map(st=>new Promise((ok,no)=>{let first=true;lis[st]&&lis[st]();
+lis[st]=onSnapshot(collection(fs,st),sn=>{S[st]=st=='absensi'?sn.docs.flatMap(d=>Object.entries(d.data().d||{}).map(([g,v])=>({id:d.id+'|'+g,kid:d.id,gid:g,nama:v.nama,s:v.s}))):sn.docs.map(d=>d.data());
+if(first){first=false;ok()}else if(!sn.metadata.hasPendingWrites&&FB.refresh)FB.refresh()},e=>{if(first){first=false;no(e)}else console.error(e)})})));
+// Tulis lokal langsung (jalan offline), error server ditampilkan lewat toast.
+FB.put=(st,o)=>{setDoc(...(st=='absensi'?[doc(fs,'absensi',o.kid),{d:{[o.gid]:{s:o.s,nama:o.nama}}},{merge:true}]:[doc(fs,st,o.id),o])).catch(e=>T('Gagal menyimpan: '+e.message,'e'));return Promise.resolve()};
+FB.del=(st,id)=>{const[k,g]=id.split('|');(st=='absensi'?setDoc(doc(fs,'absensi',k),{d:{[g]:deleteField()}},{merge:true}):deleteDoc(doc(fs,st,id))).catch(e=>T('Gagal menghapus: '+e.message,'e'));if(st=='kegiatan')deleteDoc(doc(fs,'absensi',id)).catch(()=>{});return Promise.resolve()};
+FB.clear=async()=>{for(const st of C){const sn=await getDocs(collection(fs,st));await Promise.all(sn.docs.map(d=>deleteDoc(d.ref)))}};
+FB.out=()=>signOut(au).then(()=>location.reload());
+onAuthStateChanged(au,u=>{if(u){q('#lg').style.display='none';if(!started){started=true;FB.go()}}else q('#lg').style.display='flex'});
+q('#lf').onsubmit=async e=>{e.preventDefault();q('#le').textContent='';const f=new FormData(e.target);try{await signInWithEmailAndPassword(au,f.get('e'),f.get('p'))}catch(x){q('#le').textContent='Email atau password salah'}};
+</script></body></html>
